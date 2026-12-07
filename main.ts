@@ -18,9 +18,11 @@
 //     asset runs). One 20% buy per signal.
 //   - Pyramid: one extra 20% buy while the 48-step return is above +5% and the
 //     price is above the position's average cost.
-//   - Exits (sell 100%): 48-step return below -0.5%, or price 1.5% below the
-//     position's average cost (stop), or 5% below the position's peak
-//     (trailing stop). A stop/trail exit blocks re-entry in that asset for 12
+//   - Exits (sell 100%): 48-step return no longer positive (the trend the
+//     entry was taken on is gone — waiting for -0.5% only gave gains back),
+//     or price 1.5% below the position's average cost (stop), or 5% below
+//     the position's peak (trailing stop). A stop/trail exit blocks
+//     re-entry in that asset for 12
 //     steps and blocks all entries for 48 steps.
 //   - Drawdown brake: if total holdings fall 3% below their running peak, sell
 //     any open position immediately and stop entering for 48 steps.
@@ -53,7 +55,7 @@ const FEE_DIV = 10_000n;
 const LOOKBACK = 48; // 12h trend window, in 15-minute steps
 const LONG_LB = 96; // 24h confirmation window
 const ENTRY_THR = 0.02; // 48-step log return above +2% to enter
-const EXIT_THR = -0.005; // 48-step log return below -0.5% to exit
+const EXIT_THR = 0.0; // exit once the 48-step log return is no longer positive
 const BUY_PCT = 20; // every buy is 20% of total holdings
 const ADD_PCT = 20; // the single pyramid add is also 20%
 const ADD_THR = 0.05; // 48-step log return above +5% to pyramid

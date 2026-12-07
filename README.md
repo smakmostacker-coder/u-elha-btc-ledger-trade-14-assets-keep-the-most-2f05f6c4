@@ -6,7 +6,7 @@
 
 A trend-following bot for make.fun's "BTC Ledger: Trade 3 Assets, Keep the Most BTC" bounty ($50). It starts with 1 BTC of paper money and trades ETH, SOL and RAY against BTC on 15-minute candles, scored on final BTC × (1 − worst drawdown). It only enters confirmed multi-asset uptrends (48-step return > +2%, 24h return > 0, all three assets rising), sizes every buy at 20% of holdings, pyramids once while the trend stays strong, and exits fast on weakness — 1.5% stop, 5% trailing stop, momentum exit — with a 3% portfolio drawdown brake that halts all entries. See STRATEGY.md for the full rules.
 
-Development score on the practice window (Dec 1–4, 2026): 1.0275 (final 1.0456 BTC, worst drawdown 1.73%, 6 filled trades), vs 0.621 for the kit's momentum baseline.
+Development score on the practice window (Dec 1–4, 2026): 1.0285 (final 1.0466 BTC, worst drawdown 1.73%, 6 filled trades), vs 0.621 for the kit's momentum baseline.
 
 ## Run it
 

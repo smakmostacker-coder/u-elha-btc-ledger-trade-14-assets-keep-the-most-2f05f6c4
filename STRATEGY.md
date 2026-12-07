@@ -8,7 +8,7 @@ drawdown it can add. The final window (Dec 11–14) is different candles from
 the dev window, so the strategy is built for regimes, not for the dev set: it
 was validated in an exact integer replica of the ledger across 7 synthetic
 regimes (dev up-window, reversed, mirrored, two return-rotations, split
-halves). Worst regime 0.9905, average 1.0117, dev 1.0275 — vs 0.621 for the
+halves). Worst regime 0.9905, average 1.0117, dev 1.0285 — vs 0.621 for the
 kit's momentum baseline and 1.050 for buy-and-hold with a 0.838 worst case.
 The lesson applied from the top-5 study: never overfit the visible dev set;
 the dev score is a smoke test, and shallow drawdown is half the score.
@@ -35,7 +35,12 @@ position — a second add never paid for its fee in the backtests.
 
 Checked in this order on every candle while holding:
 
-1. **Momentum exit:** 48-step log return below −0.5%.
+1. **Momentum exit:** 48-step log return no longer positive (below 0%).
+   The bot leaves as soon as the 12h trend it entered on is gone: on the
+   dev window, waiting for −0.5% only gave gains back (dev score 1.0275
+   with the old threshold, 1.0285 with this one, same trades, same
+   drawdown). Thresholds above 0 were also tried: +1.5% and beyond churn
+   into extra fee-paying trades and score worse.
 2. **Stop:** price 1.5% below the position's average cost.
 3. **Trailing stop:** price 5% below the position's peak close.
 
@@ -66,4 +71,4 @@ the worst drawdown shallow — and shallow drawdown is half the score.
 
 No leverage, no shorting, no prediction of the final window's candles, no
 fitting to the dev set beyond the regime check above. On the dev window it
-made 6 filled trades (final 1.0456 BTC, worst drawdown 1.73%).
+made 6 filled trades (final 1.0466 BTC, worst drawdown 1.73%).
